@@ -1,1 +1,1348 @@
-<!-- The Brew House Landing Page -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Brew House - Great food, aromatic coffee and a cozy dining experience.">
+    <title>The Brew House | Cafe & Restaurant</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --dark: #21170f;
+            --brown: #493020;
+            --cream: #f8f1e6;
+            --gold: #d7a65a;
+            --text: #30251d;
+            --muted: #75685b;
+            --white: #fffaf2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: var(--cream);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            background: rgba(25, 17, 11, 0.88);
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .navbar {
+            max-width: 1250px;
+            margin: auto;
+            padding: 18px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            display: block;
+            color: var(--gold);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-align: center;
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-button {
+            background: var(--gold);
+            color: var(--dark) !important;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+        }
+
+        .nav-button:hover {
+            background: white;
+        }
+
+        .menu-toggle {
+            display: none;
+            color: white;
+            font-size: 28px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 690px;
+            padding: 170px 8% 100px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(20,13,8,0.92), rgba(20,13,8,0.28)),
+                url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2000&q=85');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 7vw, 82px);
+            line-height: 1.08;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--gold);
+            font-size: clamp(22px, 3vw, 32px);
+            font-weight: 400;
+            margin-bottom: 22px;
+        }
+
+        .hero p {
+            color: #eee1d0;
+            font-size: 17px;
+            line-height: 1.9;
+            max-width: 480px;
+            margin-bottom: 30px;
+        }
+
+        .primary-button {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 15px 30px;
+            border-radius: 35px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .primary-button:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* SECTION COMMON */
+
+        .section {
+            padding: 85px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading span {
+            color: #a77732;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark);
+            font-size: clamp(30px, 4vw, 43px);
+            margin-top: 12px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            margin-top: 12px;
+            line-height: 1.8;
+        }
+
+        /* ABOUT */
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: center;
+            background: var(--cream);
+        }
+
+        .about-image img {
+            height: 420px;
+            border-radius: 8px;
+        }
+
+        .about-content .eyebrow {
+            color: #a77732;
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 22px;
+            color: var(--dark);
+        }
+
+        .about-content p {
+            color: var(--muted);
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        /* MENU */
+
+        .menu-section {
+            background: var(--dark);
+            color: white;
+        }
+
+        .menu-section .section-heading h2 {
+            color: white;
+        }
+
+        .menu-section .section-heading p {
+            color: #c7b7a5;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .menu-card {
+            border: 1px solid rgba(215,166,90,0.55);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #302219;
+            transition: 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+        }
+
+        .menu-card img {
+            height: 205px;
+        }
+
+        .menu-info {
+            padding: 22px 18px;
+        }
+
+        .menu-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            margin-bottom: 9px;
+        }
+
+        .menu-info p {
+            color: #c7b7a5;
+            font-size: 13px;
+            line-height: 1.7;
+            min-height: 44px;
+        }
+
+        .menu-price {
+            color: var(--gold);
+            display: block;
+            margin-top: 15px;
+            font-weight: 700;
+        }
+
+        /* WHY CHOOSE US */
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 55px;
+            background: #fffaf2;
+        }
+
+        .features-image img {
+            height: 390px;
+            border-radius: 12px;
+        }
+
+        .features-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 39px;
+            line-height: 1.2;
+            margin: 12px 0 18px;
+        }
+
+        .features-content > p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .feature-item {
+            padding: 18px;
+            border-left: 3px solid var(--gold);
+            background: #f5ebda;
+        }
+
+        .feature-item h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 6px;
+        }
+
+        .feature-item p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* TESTIMONIALS */
+
+        .reviews {
+            background: var(--dark);
+            color: white;
+        }
+
+        .reviews .section-heading h2 {
+            color: white;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .review-card {
+            padding: 30px;
+            background: #33251a;
+            border: 1px solid rgba(215,166,90,0.3);
+            border-radius: 12px;
+        }
+
+        .stars {
+            color: var(--gold);
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        .review-card p {
+            color: #e3d7ca;
+            line-height: 1.8;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .review-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+        }
+
+        .review-card small {
+            color: #b9a999;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            background: var(--cream);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 35px 20px;
+            background: white;
+            border: 1px solid #eadbc5;
+            border-radius: 12px;
+        }
+
+        .contact-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 18px;
+            background: #f5e6cc;
+            color: #93642a;
+            border-radius: 50%;
+            font-size: 23px;
+        }
+
+        .contact-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .contact-card p {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #170f0a;
+            color: white;
+            padding: 45px 8% 20px;
+        }
+
+        .footer-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding-bottom: 30px;
+        }
+
+        .footer-description {
+            color: #c7b7a5;
+            font-size: 13px;
+            margin-top: 10px;
+            line-height: 1.7;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .footer-links a {
+            color: #e9ded1;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            border-top: 1px solid #49382b;
+            padding-top: 20px;
+            text-align: center;
+            color: #aa9b8c;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 950px) {
+            .nav-links {
+                gap: 16px;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about,
+            .features {
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 15px 6%;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                padding: 25px;
+                background: #21170f;
+                flex-direction: column;
+                align-items: center;
+                gap: 23px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                min-height: 620px;
+                padding: 145px 7% 75px;
+                background-position: 60% center;
+            }
+
+            .section {
+                padding: 65px 7%;
+            }
+
+            .about,
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image img,
+            .features-image img {
+                height: 290px;
+            }
+
+            .about-content h2,
+            .features-content h2 {
+                font-size: 32px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 13px;
+            }
+
+            .menu-card img {
+                height: 145px;
+            }
+
+            .menu-info {
+                padding: 15px 12px;
+            }
+
+            .menu-info h3 {
+                font-size: 17px;
+            }
+
+            .review-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-list {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-main {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* ===== CAFE BRAND LOGO ===== */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo .brand-icon {
+    display: inline-block;
+    font-size: 34px;
+    letter-spacing: 0;
+    margin: 0;
+}
+
+.logo .brand-name {
+    display: block;
+    color: #fffaf2;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    line-height: 1.2;
+}
+
+.logo .brand-name small {
+    display: block;
+    color: #d7a65a;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 4px;
+}
+/* ===== PROFESSIONAL IMAGE GALLERY ===== */
+
+.gallery-section {
+    background: #f2e8d9;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.gallery-item {
+    height: 280px;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(33, 23, 15, 0.12);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+@media (max-width: 800px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item {
+        height: 250px;
+    }
+}
+/* ===== RESERVATION FORM ===== */
+
+.reservation-section {
+    background: #21170f;
+}
+
+.reservation-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.reservation-info h2 {
+    color: #fffaf2;
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    margin: 15px 0 20px;
+}
+
+.reservation-info > p {
+    color: #c7b7a5;
+    line-height: 1.9;
+}
+
+.reservation-note {
+    margin-top: 35px;
+    padding: 22px;
+    border-left: 3px solid #d7a65a;
+    background: #302219;
+}
+
+.reservation-note h3 {
+    color: #d7a65a;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 8px;
+}
+
+.reservation-note p {
+    color: #c7b7a5;
+    font-size: 14px;
+}
+
+.reservation-form {
+    background: #fffaf2;
+    padding: 35px;
+    border-radius: 14px;
+}
+
+.reservation-form h2 {
+    font-family: 'Playfair Display', serif;
+    color: #21170f;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.reservation-form > p {
+    color: #75685b;
+    margin-bottom: 25px;
+}
+
+.reservation-form label {
+    display: block;
+    color: #493020;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 15px 0 8px;
+}
+
+.reservation-form input,
+.reservation-form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dfd1bf;
+    border-radius: 7px;
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.reservation-form input:focus,
+.reservation-form select:focus {
+    border-color: #d7a65a;
+    box-shadow: 0 0 0 3px rgba(215,166,90,0.15);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.reservation-form button {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.booking-message {
+    color: #287443;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+@media (max-width: 750px) {
+    .reservation-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .reservation-info h2 {
+        font-size: 34px;
+    }
+
+    .reservation-form {
+        padding: 25px 20px;
+    }
+}
+/* ===== SCROLL ANIMATIONS ===== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content {
+    animation: fadeUp 1s ease forwards;
+}
+
+.menu-card,
+.review-card,
+.contact-card,
+.gallery-item {
+    animation: fadeUp 0.8s ease both;
+}
+
+.menu-card:nth-child(2),
+.review-card:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.menu-card:nth-child(3),
+.review-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.menu-card:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* ===== BACK TO TOP BUTTON ===== */
+
+.back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 48px;
+    height: 48px;
+    background: #d7a65a;
+    color: #21170f;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    font-weight: bold;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.2);
+    z-index: 99;
+    transition: 0.3s ease;
+}
+
+.back-to-top:hover {
+    background: #fffaf2;
+    transform: translateY(-5px);
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <nav class="navbar">
+<a href="#home" class="logo">
+    <span class="brand-icon">☕</span>
+    <span class="brand-name">
+        The Brew House
+        <small>CAFE & RESTAURANT</small>
+    </span>
+</a>
+            
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation" aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#menu">Menu</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#features">Why Us</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#contact">Contact</a>
+                <a href="#reservation" class="nav-button">Reserve a Table</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+
+            <div class="eyebrow">GOOD FOOD · GOOD MOOD</div>
+
+            <h1>The Brew House</h1>
+
+            <h2>Where Every Bite Feels Like Home</h2>
+
+            <p>
+                Enjoy delicious food, freshly brewed coffee and
+                a cozy ambience. Discover a place where every
+                visit becomes a memorable experience.
+            </p>
+
+            <a href="#menu" class="primary-button">
+                Explore Our Menu →
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section about" id="about">
+
+        <div class="about-image">
+            <img
+                src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=85"
+                alt="Warm and welcoming cafe interior">
+        </div>
+
+        <div class="about-content">
+
+            <div class="eyebrow">OUR STORY</div>
+
+            <h2>A Cozy Space for Great Food & Company</h2>
+
+            <p>
+                At The Brew House, we believe food is more than
+                just a meal — it's an experience.
+            </p>
+
+            <p>
+                Our café brings together delicious flavours,
+                freshly prepared favourites and a welcoming
+                atmosphere. Whether you're catching up with
+                friends or enjoying a quiet coffee, there's
+                always a place for you here.
+            </p>
+
+            <a href="#contact" class="primary-button">
+                Visit Us →
+            </a>
+
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="section menu-section" id="menu">
+
+        <div class="section-heading">
+            <span>OUR SPECIALTIES</span>
+            <h2>A Taste for Every Craving</h2>
+            <p>Discover some of our café favourites.</p>
+        </div>
+
+        <div class="menu-grid">
+
+            <div class="menu-card">
+                <img
+                    src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=85"
+                    alt="Freshly brewed cappuccino">
+                <div class="menu-info">
+                    <h3>Signature Coffee</h3>
+                    <p>Rich aroma and a smooth, comforting taste.</p>
+                    <span class="menu-price">₹149</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img
+                    src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=85"
+                    alt="Italian pasta">
+                <div class="menu-info">
+                    <h3>Italian Pasta</h3>
+                    <p>Delicious pasta with a flavourful sauce.</p>
+                    <span class="menu-price">₹249</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img
+                    src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85"
+                    alt="Gourmet burger">
+                <div class="menu-info">
+                    <h3>Gourmet Burger</h3>
+                    <p>A satisfying favourite with fresh ingredients.</p>
+                    <span class="menu-price">₹199</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img
+                    src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85"
+                    alt="Chocolate cake">
+                <div class="menu-info">
+                    <h3>Chocolate Dessert</h3>
+                    <p>A sweet treat for the perfect ending.</p>
+                    <span class="menu-price">₹179</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+<!-- CAFE GALLERY -->
+<section class="section gallery-section" id="gallery">
+
+    <div class="section-heading">
+        <span>OUR AMBIENCE</span>
+        <h2>A Glimpse of The Brew House</h2>
+        <p>Beautiful spaces, delicious moments and unforgettable experiences.</p>
+    </div>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=85" alt="Freshly brewed coffee">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1559305616-3f99cd43e353?auto=format&fit=crop&w=900&q=85" alt="Cozy cafe interior">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85" alt="Fresh bakery treats">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&w=900&q=85" alt="Restaurant dining space">
+        </div>
+
+    </div>
+
+</section>
+    <!-- WHY CHOOSE US -->
+    <section class="section features" id="features">
+
+        <div class="features-content">
+
+            <div class="eyebrow">WHY CHOOSE US</div>
+
+            <h2>More Than Just a Restaurant</h2>
+
+            <p>
+                We aim to make every visit special through
+                thoughtful hospitality, delicious food and
+                a comfortable atmosphere.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-item">
+                    <h3>Premium Quality</h3>
+                    <p>Carefully prepared favourites.</p>
+                </div>
+
+                <div class="feature-item">
+                    <h3>Fresh Flavours</h3>
+                    <p>Freshly prepared menu selections.</p>
+                </div>
+
+                <div class="feature-item">
+                    <h3>Cozy Ambience</h3>
+                    <p>A welcoming place to unwind.</p>
+                </div>
+
+                <div class="feature-item">
+                    <h3>Friendly Service</h3>
+                    <p>Hospitality with a personal touch.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="features-image">
+            <img
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85"
+                alt="Restaurant dining atmosphere">
+        </div>
+
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section class="section reviews" id="reviews">
+
+        <div class="section-heading">
+            <span>GUEST EXPERIENCES</span>
+            <h2>What Our Guests Say</h2>
+            <p>Sample testimonials for this demonstration website.</p>
+        </div>
+
+        <div class="review-grid">
+
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "A lovely ambience and a wonderful place
+                    to enjoy coffee and spend time with friends."
+                </p>
+                <h3>Priya S.</h3>
+                <small>Guest testimonial sample</small>
+            </div>
+
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "The food, atmosphere and presentation
+                    make this a beautiful café concept."
+                </p>
+                <h3>Arjun K.</h3>
+                <small>Guest testimonial sample</small>
+            </div>
+
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "A cozy setting for a relaxed meal
+                    and a refreshing cup of coffee."
+                </p>
+                <h3>Meera R.</h3>
+                <small>Guest testimonial sample</small>
+            </div>
+
+        </div>
+    </section>
+<!-- RESERVATION SECTION -->
+<section class="section reservation-section" id="reservation">
+
+    <div class="reservation-container">
+
+        <div class="reservation-info">
+            <span class="eyebrow">YOUR TABLE AWAITS</span>
+            <h2>Make Your Visit Special</h2>
+            <p>
+                Planning a coffee date, a family dinner or a
+                get-together with friends? Reserve your table
+                and enjoy a memorable experience.
+            </p>
+
+            <div class="reservation-note">
+                <h3>At The Brew House</h3>
+                <p>Good food. Great coffee. Beautiful moments.</p>
+            </div>
+        </div>
+
+        <div class="reservation-form">
+            <h2>Reserve a Table</h2>
+            <p>Fill in your details below.</p>
+
+            <form id="bookingForm">
+
+                <label for="guestName">Full Name</label>
+                <input type="text" id="guestName"
+                    placeholder="Enter your name" required>
+
+                <label for="guestEmail">Email Address</label>
+                <input type="email" id="guestEmail"
+                    placeholder="Enter your email" required>
+
+                <div class="form-row">
+                    <div>
+                        <label for="bookingDate">Date</label>
+                        <input type="date" id="bookingDate" required>
+                    </div>
+
+                    <div>
+                        <label for="bookingTime">Time</label>
+                        <input type="time" id="bookingTime" required>
+                    </div>
+                </div>
+
+                <label for="guestCount">Number of Guests</label>
+                <select id="guestCount" required>
+                    <option value="">Select guests</option>
+                    <option>1 Guest</option>
+                    <option>2 Guests</option>
+                    <option>3 Guests</option>
+                    <option>4 Guests</option>
+                    <option>5 Guests</option>
+                    <option>6 Guests</option>
+                </select>
+
+                <button type="submit" class="primary-button">
+                    Request Reservation →
+                </button>
+
+                <p id="bookingMessage" class="booking-message"></p>
+
+            </form>
+        </div>
+
+    </div>
+
+</section>
+    <!-- CONTACT SECTION -->
+    <section class="section contact" id="contact">
+
+        <div class="section-heading">
+            <span>COME SAY HELLO</span>
+            <h2>Visit The Brew House</h2>
+            <p>We would love to welcome you.</p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+                <div class="contact-icon">⌖</div>
+                <h3>Our Location</h3>
+                <p>123 Food Street<br>Chennai, Tamil Nadu</p>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">◷</div>
+                <h3>Opening Hours</h3>
+                <p>Monday – Sunday<br>9:00 AM – 10:00 PM</p>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">✉</div>
+                <h3>Get in Touch</h3>
+                <p>hello@thebrewhouse.example<br>+91 98765 43210</p>
+            </div>
+
+        </div>
+
+    </section>
+<!-- BACK TO TOP BUTTON -->
+<a href="#home" class="back-to-top" aria-label="Back to top">
+    ↑
+</a>
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-main">
+
+            <div>
+                <a href="#home" class="logo">
+    <span class="brand-icon">☕</span>
+    <span class="brand-name">
+        The Brew House
+        <small>CAFE & RESTAURANT</small>
+    </span>
+</a>
+
+                <p class="footer-description">
+                    Good food. Great coffee. Beautiful moments.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#menu">Menu</a>
+                <a href="#features">Why Us</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © <span id="year"></span> The Brew House.
+            Designed as an HTML & CSS landing page project by Vijayalakshmi.K.
+        </div>
+
+    </footer>
+
+    <!-- SMALL JAVASCRIPT FOR MOBILE NAVIGATION -->
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+
+            const isOpen = navLinks.classList.contains("active");
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.textContent = isOpen ? "×" : "☰";
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.textContent = "☰";
+            });
+        });
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+            // ===== RESERVATION FORM =====
+
+const bookingForm = document.getElementById("bookingForm");
+const bookingMessage = document.getElementById("bookingMessage");
+
+bookingForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("guestName").value;
+    const date = document.getElementById("bookingDate").value;
+    const time = document.getElementById("bookingTime").value;
+    const guests = document.getElementById("guestCount").value;
+
+    bookingMessage.textContent =
+        "Thank you, " + name + "! Your reservation request for " +
+        guests + " on " + date + " at " + time +
+        " has been received (demo only).";
+
+    bookingForm.reset();
+
+});
+    </script>
+
+</body>
+</html>
