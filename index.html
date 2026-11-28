@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodSoft Internship Projects</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fc;
+    color: #1d2939;
+}
+
+header {
+    background: linear-gradient(135deg, #102a56, #2563a6);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 16px;
+    color: #dceaff;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 28px;
+    color: #163b70;
+}
+
+.section-title p {
+    color: #667085;
+    margin-top: 10px;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(20, 50, 90, 0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 30px rgba(20, 50, 90, 0.14);
+}
+
+.card .icon {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    color: #163b70;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 65px;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: #2463a5;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.card a:hover {
+    background: #153e70;
+}
+
+footer {
+    background: #102a56;
+    color: #dceaff;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    font-size: 13px;
+}
+
+@media(max-width: 500px) {
+    header h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>CODSOFT Internship Projects</h1>
+    <p>My Web Development Journey | 2026</p>
+</header>
+
+<main class="container">
+
+    <div class="section-title">
+        <h2>My Projects</h2>
+        <p>Explore the projects I developed during my internship.</p>
+    </div>
+
+    <div class="projects">
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Personal Portfolio</h3>
+            <p>A personal website showcasing my profile, skills, projects and learning journey.</p>
+            <a href="./PORTFOLIO/">View Portfolio</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">☕</div>
+            <h3>The Brew House</h3>
+            <p>A responsive cafe and restaurant landing page with menu, gallery and reservation sections.</p>
+            <a href="./LANDING_PAGE/">View Landing Page</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧮</div>
+            <h3>Calculator</h3>
+            <p>An interactive calculator supporting arithmetic operations and keyboard input.</p>
+            <a href="./CALCULATOR/">View Calculator</a>
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>Designed and developed as part of my CODSOFT Internship.</p>
+    <p>© 2026 | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
